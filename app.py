@@ -24,21 +24,15 @@ st.caption("Upload your data, ask questions in plain English, get insights insta
 # ---------------------------------------------------------------------------
 # Sidebar: API key + model setup
 # ---------------------------------------------------------------------------
+api_key = os.getenv("GEMINI_API_KEY", "")
+if not api_key:
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        api_key = ""
+
 with st.sidebar:
-    st.header("Setup")
-    default_key = os.getenv("GEMINI_API_KEY", "")
-    if not default_key:
-        try:
-            default_key = st.secrets.get("GEMINI_API_KEY", "")
-        except Exception:
-            default_key = ""
-    api_key = st.text_input(
-        "Gemini API Key",
-        value=default_key,
-        type="password",
-        help="Get a free key at https://aistudio.google.com/app/apikey",
-    )
-    st.markdown("---")
+    st.header("AI Business Intelligence Copilot")
     st.markdown(
         "**Tabs guide**\n"
         "1. Upload & Profile\n"
